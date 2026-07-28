@@ -1,8 +1,62 @@
-print "Hello from Gengo";
+frames = [
+  "      .\n    (   )\n     | |\n    /  |",
+  "      *\n    (   )\n    |  |\n     | /",
+  "      +\n    (   )\n     | |\n     |  /"
+];
 
-count = 1;
+messages = [
+  "The jellyfish is sleeping...",
+  "A small light appears...",
+  "The jellyfish is glowing!"
+];
 
-while (count < 4) {
-    print count;
-    count = count + 1;
+i = 0;
+depth = 100;
+
+while (i < 3) {
+  j = 0;
+
+  while (j < 3) {
+    print "\u001b[2J\u001b[H";
+    print "=== JELLYFISH DEEP SEA OS ===";
+    print "";
+    print frames[j];
+    print "";
+
+    print "Depth:";
+    print depth;
+    print "meters";
+
+    print "";
+
+    if (j == 0) {
+      print messages[0];
+    } else {
+      if (j == 1) {
+        print messages[1];
+      } else {
+        print messages[2];
+      }
+    }
+
+    msleep 350;
+
+    depth = depth + 50;
+    j = j + 1;
+  }
+
+  i = i + 1;
 }
+
+print "\u001b[2J\u001b[H";
+print "=== JELLYFISH DEEP SEA OS ===";
+print "";
+print "       *";
+print "     (   )";
+print "      | |";
+print "     /  |";
+print "";
+print "Jellyfish energy charged!";
+print "The deep sea system is ready.";
+print "";
+print "Entering Gengo REPL...";
